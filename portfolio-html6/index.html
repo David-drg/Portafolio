@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="David Rodriguez Garcia — Diseñador UX/UI & Desarrollador Frontend" />
+  <title>David Rodriguez Garcia | UX/UI & Frontend</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Noise overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-grid"></div>
+    <div class="loading-orb orb-1"></div>
+    <div class="loading-orb orb-2"></div>
+    <div class="loading-content">
+      <div class="loading-logo">DR</div>
+      <p class="loading-label">Cargando portafolio...</p>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loadingBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-box">DR</div>
+        <span class="nav-logo-name">David Rodriguez</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active">Inicio</a></li>
+        <li><a href="#about" class="nav-link">Sobre mí</a></li>
+        <li><a href="#skills" class="nav-link">Habilidades</a></li>
+        <li><a href="#services" class="nav-link">Servicios</a></li>
+        <li><a href="#projects" class="nav-link">Proyectos</a></li>
+        <li><a href="#experience" class="nav-link">Experiencia</a></li>
+        <li><a href="#contact" class="nav-link">Contacto</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="nav-availability">
+          <div class="availability-dot"></div>
+          <span>Disponible</span>
+        </div>
+        <a href="#contact" class="btn-primary nav-cta">Hablemos →</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge" data-reveal>
+          <div class="badge-dot"></div>
+          <span>Disponible para proyectos</span>
+        </div>
+
+        <div class="hero-heading-wrap" data-reveal data-delay="100">
+          <h1 class="hero-name">
+            <span class="hero-name-first">David</span>
+            <span class="hero-name-last gradient-text">Rodriguez</span>
+          </h1>
+        </div>
+
+        <div class="hero-subtitle-wrap" data-reveal data-delay="200">
+          <div class="hero-line"></div>
+          <span class="hero-subtitle-text" id="typeTarget"></span>
+          <span class="type-cursor">|</span>
+        </div>
+
+        <p class="hero-tagline" data-reveal data-delay="300">
+          Transformo ideas en productos digitales funcionales, intuitivos y alineados con las necesidades del negocio.
+        </p>
+
+        <div class="hero-ctas" data-reveal data-delay="400">
+          <a href="#projects" class="btn-primary">
+            Ver proyectos <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="assets/cv.pdf" download class="btn-outline">
+            Descargar CV <i class="fas fa-download"></i>
+          </a>
+        </div>
+
+        <div class="hero-stats" data-reveal data-delay="500">
+          <div class="stat-item">
+            <span class="stat-number" data-count="2" data-suffix="+">0+</span>
+            <span class="stat-label">Años de experiencia</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="90" data-suffix="%">0%</span>
+            <span class="stat-label">Reducción tiempos</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="80" data-suffix="%">0%</span>
+            <span class="stat-label">Satisfacción cliente</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="100" data-suffix="%">0%</span>
+            <span class="stat-label">Dedicación</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero visual card -->
+      <div class="hero-visual" data-reveal data-delay="200">
+        <div class="hero-card">
+          <div class="hero-card-glow"></div>
+          <div class="hero-avatar">
+            <svg viewBox="0 0 200 220" width="140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="62" r="38" fill="url(#avatarG)"/>
+              <ellipse cx="100" cy="158" rx="58" ry="62" fill="url(#bodyG)"/>
+              <path d="M74 122 L100 138 L126 122" stroke="rgba(0,245,212,0.5)" stroke-width="2" fill="none"/>
+              <defs>
+                <linearGradient id="avatarG" x1="62" y1="24" x2="138" y2="100">
+                  <stop stop-color="#c9a882"/>
+                  <stop offset="1" stop-color="#a07850"/>
+                </linearGradient>
+                <linearGradient id="bodyG" x1="42" y1="96" x2="158" y2="220">
+                  <stop stop-color="#1a1f2e"/>
+                  <stop offset="0.5" stop-color="#0f172a"/>
+                  <stop offset="1" stop-color="#0d1117"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="hero-card-shimmer"></div>
+        </div>
+
+        <div class="hero-float-tag tag-design">
+          <div class="tag-icon">🎨</div>
+          <div>
+            <div class="tag-title">UX/UI Design</div>
+            <div class="tag-sub">Figma · Prototipos</div>
+          </div>
+        </div>
+
+        <div class="hero-float-tag tag-code">
+          <div class="tag-icon">⚡</div>
+          <div>
+            <div class="tag-title">Frontend Dev</div>
+            <div class="tag-sub">HTML · CSS · JS</div>
+          </div>
+        </div>
+
+        <div class="hero-float-tag tag-stack">
+          <div class="clients-dots">
+            <div class="cdot cdot-1"></div>
+            <div class="cdot cdot-2"></div>
+            <div class="cdot cdot-3"></div>
+          </div>
+          <span>Medellín, Colombia</span>
+        </div>
+
+        <div class="hero-card-ring"></div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-label">scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-content" id="marqueeContent">
+        <span>HTML5 <em>✦</em></span><span>CSS3 <em>✦</em></span><span>JavaScript <em>✦</em></span><span>React <em>✦</em></span><span>Java <em>✦</em></span><span>Figma <em>✦</em></span><span>UX/UI Design <em>✦</em></span><span>Wireframing <em>✦</em></span><span>Prototyping <em>✦</em></span><span>Git <em>✦</em></span><span>GitHub <em>✦</em></span><span>Responsive Design <em>✦</em></span><span>Scrum <em>✦</em></span><span>VS Code <em>✦</em></span><span>Fullstack <em>✦</em></span>
+        <span>HTML5 <em>✦</em></span><span>CSS3 <em>✦</em></span><span>JavaScript <em>✦</em></span><span>React <em>✦</em></span><span>Java <em>✦</em></span><span>Figma <em>✦</em></span><span>UX/UI Design <em>✦</em></span><span>Wireframing <em>✦</em></span><span>Prototyping <em>✦</em></span><span>Git <em>✦</em></span><span>GitHub <em>✦</em></span><span>Responsive Design <em>✦</em></span><span>Scrum <em>✦</em></span><span>VS Code <em>✦</em></span><span>Fullstack <em>✦</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="orb-bg orb-left"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 01 — Sobre mí</p>
+        <h2 class="section-title">Detrás del diseño</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual" data-reveal>
+          <div class="about-card">
+            <div class="code-lines">
+              <div class="code-bar-top"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <div class="code-line"><span class="kw">const</span> <span class="fn">david</span> = {</div>
+              <div class="code-line pl"><span class="key">nombre</span>: <span class="str">"David Rodriguez"</span>,</div>
+              <div class="code-line pl"><span class="key">rol</span>: <span class="str">"UX/UI + Frontend"</span>,</div>
+              <div class="code-line pl"><span class="key">ciudad</span>: <span class="str">"Medellín, CO"</span>,</div>
+              <div class="code-line pl"><span class="key">email</span>: <span class="str">"drgarcia502@"</span>,</div>
+              <div class="code-line pl"><span class="key">disponible</span>: <span class="bool">true</span>,</div>
+              <div class="code-line pl"><span class="key">pasión</span>: <span class="str">"∞"</span></div>
+              <div class="code-line">}</div>
+            </div>
+          </div>
+          <div class="about-deco-ring"></div>
+        </div>
+
+        <div class="about-text" data-reveal data-delay="150">
+          <p class="about-bio">Soy Diseñador UX/UI y Desarrollador Frontend con formación en desarrollo de software y experiencia en implementación de soluciones web orientadas a mejorar la eficiencia y experiencia del usuario.</p>
+          <p class="about-bio2">Me caracterizo por ser proactivo, analítico y orientado a resultados, con capacidad para optimizar procesos y trabajar en equipo. Busco aportar valor mediante el desarrollo de productos digitales funcionales, intuitivos y alineados con las necesidades del negocio.</p>
+
+          <div class="about-values">
+            <div class="value-item"><span>🎯</span> User-Centered</div>
+            <div class="value-item"><span>⚡</span> Detail-Obsessed</div>
+            <div class="value-item"><span>🚀</span> Proactivo</div>
+            <div class="value-item"><span>🌱</span> Always Learning</div>
+          </div>
+
+          <div class="about-socials">
+            <a href="https://github.com/drgarcia502" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/david-rodriguez-garcia" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://behance.net/drgarcia502" target="_blank" class="social-link" aria-label="Behance"><i class="fab fa-behance"></i></a>
+            <a href="mailto:drgarcia502@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section section-alt" id="skills">
+    <div class="orb-bg orb-right"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 02 — Habilidades</p>
+        <h2 class="section-title">Mi stack técnico</h2>
+      </div>
+
+      <div class="skills-tabs" data-reveal>
+        <button class="skill-tab active" data-tab="design">Design</button>
+        <button class="skill-tab" data-tab="frontend">Frontend</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skills-bars" id="skillBars">
+          <!-- Filled by JS -->
+        </div>
+        <div class="skills-tools" data-reveal data-delay="200">
+          <h3 class="tools-title">Herramientas & Tecnologías</h3>
+          <div class="tools-cloud">
+            <span class="tool-tag">Figma</span><span class="tool-tag">HTML5</span><span class="tool-tag">CSS3</span><span class="tool-tag">JavaScript</span><span class="tool-tag">React</span><span class="tool-tag">Java</span><span class="tool-tag">Git</span><span class="tool-tag">GitHub</span><span class="tool-tag">VS Code</span><span class="tool-tag">Notion</span><span class="tool-tag">Wireframing</span><span class="tool-tag">Prototyping</span><span class="tool-tag">UX Research</span><span class="tool-tag">Scrum</span>
+          </div>
+          <div class="process-card">
+            <h4 class="process-title">✦ Mi proceso de trabajo</h4>
+            <div class="process-steps">
+              <div class="process-step"><div class="step-num">1</div><span>Research → Insights</span></div>
+              <div class="process-step"><div class="step-num">2</div><span>Ideate → Prototype</span></div>
+              <div class="process-step"><div class="step-num">3</div><span>Test → Iterate</span></div>
+              <div class="process-step"><div class="step-num">4</div><span>Build → Launch</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="divider-top"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 03 — Servicios</p>
+        <h2 class="section-title">¿En qué puedo <span class="gradient-text">ayudarte?</span></h2>
+        <p class="section-desc">Ofrezco servicios end-to-end de diseño y desarrollo, adaptados a las necesidades de startups y empresas en crecimiento.</p>
+      </div>
+
+      <div class="services-grid" data-reveal>
+        <div class="service-card">
+          <div class="service-top">
+            <span class="service-icon">🎨</span>
+            <span class="service-num">01</span>
+          </div>
+          <h3 class="service-title">Diseño UX/UI</h3>
+          <p class="service-desc">Creo interfaces intuitivas centradas en el usuario: wireframes, prototipos y diseños de alta fidelidad listos para desarrollo.</p>
+          <ul class="service-features">
+            <li>Wireframes & Prototipos</li>
+            <li>Diseño de interfaces</li>
+            <li>Testing con usuarios</li>
+            <li>Figma & herramientas de diseño</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-top">
+            <span class="service-icon">⚡</span>
+            <span class="service-num">02</span>
+          </div>
+          <h3 class="service-title">Desarrollo Frontend</h3>
+          <p class="service-desc">Desarrollo interfaces web modernas con HTML5, CSS3 y JavaScript. Transformo diseños en código limpio y accesible.</p>
+          <ul class="service-features">
+            <li>HTML5 / CSS3 / JavaScript</li>
+            <li>React</li>
+            <li>Diseño responsive</li>
+            <li>Optimización de rendimiento</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-top">
+            <span class="service-icon">🚀</span>
+            <span class="service-num">03</span>
+          </div>
+          <h3 class="service-title">Soluciones Web Completas</h3>
+          <p class="service-desc">Acompaño el ciclo completo del producto: desde el análisis de necesidades hasta el despliegue, integrando diseño y desarrollo.</p>
+          <ul class="service-features">
+            <li>Análisis de requerimientos</li>
+            <li>Diseño + Desarrollo</li>
+            <li>Despliegue & mantenimiento</li>
+            <li>Optimización de procesos</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-top">
+            <span class="service-icon">✦</span>
+            <span class="service-num">04</span>
+          </div>
+          <h3 class="service-title">Consultoría & Mejora UI</h3>
+          <p class="service-desc">Audito y mejoro interfaces existentes para hacerlas más usables, atractivas y alineadas con los objetivos del negocio.</p>
+          <ul class="service-features">
+            <li>Auditoría UX/UI</li>
+            <li>Mejora de interfaces</li>
+            <li>Optimización de flujos</li>
+            <li>Documentación de diseño</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="services-cta" data-reveal>
+        <div class="services-cta-text">
+          <h3>¿Tienes un proyecto en mente?</h3>
+          <p>Hablemos sobre cómo puedo ayudarte a hacerlo realidad.</p>
+        </div>
+        <a href="#contact" class="btn-primary">Iniciar conversación →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section section-alt" id="projects">
+    <div class="divider-top divider-violet"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 04 — Proyectos</p>
+        <h2 class="section-title">Trabajo selecto</h2>
+      </div>
+
+      <div class="projects-filters" data-reveal>
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="ux">UX/UI + Frontend</button>
+        <button class="filter-btn" data-filter="design">Product Design</button>
+        <button class="filter-btn" data-filter="web">Web Design & Dev</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <div class="project-card" data-cat="ux">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop" alt="Sistema de Gestión Agrofer" class="project-img" loading="lazy"/>
+            <div class="project-overlay"></div>
+            <div class="project-tags-top">
+              <span class="project-cat">UX/UI + Frontend</span>
+              <span class="project-year">2025</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn" style="background:#00f5d4"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-btn project-btn-gh"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="project-color-bar" style="background:#00f5d4"></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Sistema de Gestión — Agrofer</h3>
+            <p class="project-desc">Lideré la implementación de un sistema interno que redujo en un 90% los tiempos de entrega y aumentó en un 80% la satisfacción del cliente.</p>
+            <div class="project-techs">
+              <span class="tech-tag">JavaScript</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">Figma</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="design">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=500&fit=crop" alt="Mejora UI/UX" class="project-img" loading="lazy"/>
+            <div class="project-overlay"></div>
+            <div class="project-tags-top">
+              <span class="project-cat">Product Design</span>
+              <span class="project-year">2025</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn" style="background:#7c3aed"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-btn project-btn-gh"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="project-color-bar" style="background:#7c3aed"></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Mejora de Interfaces UI/UX</h3>
+            <p class="project-desc">Implementé mejoras en interfaces y experiencia de usuario para productos internos de Agrofer, logrando interfaces más intuitivas y funcionales.</p>
+            <div class="project-techs">
+              <span class="tech-tag">Figma</span><span class="tech-tag">UX Research</span><span class="tech-tag">Prototyping</span><span class="tech-tag">CSS3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="web">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=500&fit=crop" alt="Soluciones TIC" class="project-img" loading="lazy"/>
+            <div class="project-overlay"></div>
+            <div class="project-tags-top">
+              <span class="project-cat">Web Design & Dev</span>
+              <span class="project-year">2024</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn" style="background:#f72585"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="project-color-bar" style="background:#f72585"></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Soluciones TIC Administrativas</h3>
+            <p class="project-desc">Participé en el desarrollo e implementación de soluciones tecnológicas internas para optimizar procesos administrativos y gestión de redes.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Redes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="ux">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=500&fit=crop" alt="Fullstack Java" class="project-img" loading="lazy"/>
+            <div class="project-overlay"></div>
+            <div class="project-tags-top">
+              <span class="project-cat">UX/UI + Frontend</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn" style="background:#ffd60a"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-btn project-btn-gh"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="project-color-bar" style="background:#ffd60a"></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Proyecto Fullstack Java</h3>
+            <p class="project-desc">Desarrollo de aplicación fullstack con Java en el programa Generation Colombia, aplicando buenas prácticas y arquitectura de software.</p>
+            <div class="project-techs">
+              <span class="tech-tag">Java</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="web">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1545239351-ef35f43d514b?w=800&h=500&fit=crop" alt="Portfolio" class="project-img" loading="lazy"/>
+            <div class="project-overlay"></div>
+            <div class="project-tags-top">
+              <span class="project-cat">Web Design & Dev</span>
+              <span class="project-year">2025</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn" style="background:#06d6a0"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-btn project-btn-gh"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="project-color-bar" style="background:#06d6a0"></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Portfolio Personal</h3>
+            <p class="project-desc">Diseño y desarrollo de portafolio personal premium con HTML, CSS y JavaScript. Dark mode, animaciones fluidas y diseño premium.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="divider-top divider-pink"></div>
+    <div class="orb-bg orb-right2"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 05 — Experiencia</p>
+        <h2 class="section-title">Mi trayectoria</h2>
+      </div>
+
+      <div class="experience-grid">
+        <div class="timeline" data-reveal>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="tl-role">Desarrollador Web</h3>
+                  <div class="tl-company-row">
+                    <span class="tl-company">Distribuciones Agrofer Al SAS</span>
+                    <span class="tl-type tl-full">full-time</span>
+                  </div>
+                </div>
+                <span class="tl-period">Ene 2025 — Jul 2025</span>
+              </div>
+              <p class="tl-desc">Desarrollé e implementé soluciones web completas, liderando proyectos que impactaron directamente en la eficiencia operativa y la satisfacción del cliente.</p>
+              <ul class="tl-achievements">
+                <li>Reducción del 90% en tiempos de entrega</li>
+                <li>Aumento del 80% en satisfacción del cliente</li>
+                <li>Mejoras UI/UX en productos internos</li>
+                <li>Colaboración con equipos multidisciplinarios</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="tl-role">Aprendiz en Soporte TIC</h3>
+                  <div class="tl-company-row">
+                    <span class="tl-company">Distribuciones Agrofer Al SAS</span>
+                    <span class="tl-type tl-aprendizaje">aprendizaje</span>
+                  </div>
+                </div>
+                <span class="tl-period">Jul 2024 — Ene 2025</span>
+              </div>
+              <p class="tl-desc">Participé en el desarrollo e implementación de soluciones tecnológicas internas y gestión de equipos y redes.</p>
+              <ul class="tl-achievements">
+                <li>Implementación de soluciones tecnológicas</li>
+                <li>Gestión y mantenimiento de redes</li>
+                <li>Optimización de procesos administrativos</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="tl-role">Desarrollador Fullstack Java</h3>
+                  <div class="tl-company-row">
+                    <span class="tl-company">Programa Generation Colombia</span>
+                    <span class="tl-type tl-formacion">formación</span>
+                  </div>
+                </div>
+                <span class="tl-period">Feb 2026 — Jun 2026</span>
+              </div>
+              <p class="tl-desc">Formación intensiva en desarrollo Fullstack con Java, aplicando metodologías ágiles y buenas prácticas de código.</p>
+              <ul class="tl-achievements">
+                <li>Desarrollo Fullstack con Java</li>
+                <li>Metodologías ágiles / Scrum</li>
+                <li>Proyectos reales end-to-end</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="exp-sidebar" data-reveal data-delay="200">
+          <div class="sidebar-card">
+            <h4 class="sidebar-title"><span>🎓</span> Educación</h4>
+            <div class="edu-list">
+              <div class="edu-item">
+                <p class="edu-degree">Desarrollador Fullstack Java</p>
+                <p class="edu-inst">Generation Colombia</p>
+                <p class="edu-year">Feb 2026 — Jun 2026</p>
+              </div>
+              <div class="edu-item">
+                <p class="edu-degree">Análisis y Desarrollo de Software</p>
+                <p class="edu-inst">SENA — Cúcuta</p>
+                <p class="edu-year">Jul 2022 — Ago 2025</p>
+              </div>
+              <div class="edu-item">
+                <p class="edu-degree">Técnico en Sistemas</p>
+                <p class="edu-inst">SENA — Cúcuta</p>
+                <p class="edu-year">Ene 2020 — Nov 2021</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4 class="sidebar-title"><span>🏆</span> Formaciones</h4>
+            <ul class="cert-list">
+              <li>Técnico en Sistemas — SENA</li>
+              <li>Análisis y Desarrollo de Software</li>
+              <li>Desarrollador Fullstack Java</li>
+              <li>Generation Colombia 2026</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h4 class="sidebar-title"><span>🌐</span> Idiomas</h4>
+            <div class="lang-item">
+              <div class="lang-head"><span>Español</span><span class="lang-level">Nativo</span></div>
+              <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-head"><span>Inglés</span><span class="lang-level">Básico A1</span></div>
+              <div class="lang-bar"><div class="lang-fill" style="width:20%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-alt" id="testimonials">
+    <div class="divider-top divider-gold"></div>
+    <div class="orb-bg orb-center"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 06 — Testimonios</p>
+        <h2 class="section-title">Lo que dicen</h2>
+      </div>
+
+      <div class="testimonials-grid" data-reveal>
+        <div class="testimonial-card">
+          <div class="quote-mark" style="color:#00f5d4">"</div>
+          <p class="testimonial-text">David lideró la implementación de nuestro sistema de gestión con resultados extraordinarios: 90% de reducción en tiempos de entrega y un aumento del 80% en la satisfacción de nuestros clientes.</p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="border-color:#00f5d4;color:#00f5d4">AG</div>
+            <div>
+              <div class="author-name">Equipo Agrofer</div>
+              <div class="author-role">Distribuciones Agrofer Al SAS</div>
+            </div>
+          </div>
+          <div class="testimonial-accent" style="background:#00f5d4"></div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-mark" style="color:#7c3aed">"</div>
+          <p class="testimonial-text">David demuestra una actitud proactiva, analítica y orientada a resultados. Su combinación de habilidades en diseño UX/UI y desarrollo frontend lo hacen un perfil integral y valioso para cualquier equipo.</p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="border-color:#7c3aed;color:#7c3aed">GC</div>
+            <div>
+              <div class="author-name">Generation Colombia</div>
+              <div class="author-role">Programa Desarrollador Fullstack</div>
+            </div>
+          </div>
+          <div class="testimonial-accent" style="background:#7c3aed"></div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-mark" style="color:#f72585">"</div>
+          <p class="testimonial-text">Durante su formación en Análisis y Desarrollo de Software, David destacó por su capacidad para aplicar conocimientos técnicos en proyectos reales, con enfoque en la experiencia del usuario.</p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="border-color:#f72585;color:#f72585">SN</div>
+            <div>
+              <div class="author-name">SENA</div>
+              <div class="author-role">Análisis y Desarrollo de Software</div>
+            </div>
+          </div>
+          <div class="testimonial-accent" style="background:#f72585"></div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="quote-mark" style="color:#ffd60a">"</div>
+          <p class="testimonial-text">Trabajar con David es una experiencia enriquecedora. Su visión de producto combina diseño y desarrollo de manera natural. Siempre busca la mejor solución para el usuario final.</p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="border-color:#ffd60a;color:#ffd60a">CE</div>
+            <div>
+              <div class="author-name">Compañero de equipo</div>
+              <div class="author-role">Colaborador en proyectos digitales</div>
+            </div>
+          </div>
+          <div class="testimonial-accent" style="background:#ffd60a"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="divider-top divider-cyan"></div>
+    <div class="orb-bg orb-left2"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-label">// 07 — Contacto</p>
+        <h2 class="section-title">¿Empezamos algo <span class="gradient-text">increíble?</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info" data-reveal>
+          <p class="contact-intro">Cuéntame sobre tu proyecto. Respondo en menos de 24 horas y agendamos una llamada sin compromiso.</p>
+
+          <div class="contact-items">
+            <a href="mailto:drgarcia502@gmail.com" class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">drgarcia502@gmail.com</div>
+              </div>
+            </a>
+            <a href="tel:+573124266150" class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <div class="contact-item-label">WhatsApp / Teléfono</div>
+                <div class="contact-item-value">+57 312 426 6150</div>
+              </div>
+            </a>
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-item-label">Ubicación</div>
+                <div class="contact-item-value">Medellín, Colombia</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="availability-card">
+            <div class="avail-dot-pulse"></div>
+            <div>
+              <div class="avail-status">Disponible para proyectos</div>
+              <div class="avail-desc">Acepto proyectos de diseño, desarrollo y consultorías. Respuesta &lt;24h.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap" data-reveal data-delay="150">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nombre *</label>
+                <input type="text" class="form-input" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-input" placeholder="tu@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tipo de proyecto</label>
+              <select class="form-input form-select">
+                <option value="">Selecciona una opción</option>
+                <option>UX/UI Design</option>
+                <option>Frontend Development</option>
+                <option>Proyecto completo</option>
+                <option>Consultoría</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cuéntame sobre tu proyecto *</label>
+              <textarea class="form-input form-textarea" rows="5" placeholder="Describe tu proyecto, objetivos, timeline..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="submitBtn">
+              Enviar mensaje <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess" style="display:none">
+            <div class="success-icon">✅</div>
+            <h3>¡Mensaje enviado!</h3>
+            <p>Gracias por contactarme. Te respondo en menos de 24 horas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-orb"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-box">DR</div>
+            <span>David Rodriguez Garcia</span>
+          </div>
+          <p class="footer-bio">Diseñador UX/UI y Desarrollador Frontend. Creo experiencias digitales premium que conectan marcas con sus usuarios.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/drgarcia502" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/david-rodriguez-garcia" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://behance.net/drgarcia502" target="_blank" class="social-link"><i class="fab fa-behance"></i></a>
+            <a href="mailto:drgarcia502@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">Navegación</h4>
+          <ul class="footer-nav">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#skills">Habilidades</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#projects">Proyectos</a></li>
+            <li><a href="#experience">Experiencia</a></li>
+            <li><a href="#contact">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">Contacto rápido</h4>
+          <div class="footer-contact-info">
+            <a href="mailto:drgarcia502@gmail.com">drgarcia502@gmail.com</a>
+            <span>+57 312 426 6150</span>
+            <span>Medellín, Colombia</span>
+            <div class="footer-avail">
+              <div class="footer-avail-dot"></div>
+              <span>Disponible para proyectos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 David Rodriguez Garcia. Diseñado y desarrollado con ♥</span>
+        <span>HTML · CSS · JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
